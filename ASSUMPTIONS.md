@@ -1,7 +1,63 @@
 # ASSUMPTIONS
 
+> **STATUS: PLANNING GATE — awaiting approval (Prompt 002).** No new application
+> code will be written until the candidate approves the assumptions and answers
+> the unresolved questions below. Every numbered item is a **proposal**, not a
+> brief fact; the brief only states what is listed in
+> `REQUIREMENTS_CHECKLIST.md` as explicit (E).
+
 Every assumption below is deliberate. Where the brief was silent or ambiguous,
 the chosen interpretation is stated so a reviewer can challenge it.
+
+## Unresolved questions requiring approval (blocking)
+
+These are the high-impact items to confirm before coding continues. Full context
+is in `REQUIREMENTS_CHECKLIST.md` §15 (Q-01..Q-11).
+
+1. **Existing work (Q-01).** Earlier turns already wrote backend code, tests and
+   a partial frontend before this approval gate. Should that frozen work be kept
+   and audited, revised, or discarded for a clean rebuild after approval?
+2. **Preemption policy (Q-02; items 10–18 below).** Allow a BREAKDOWN WO to
+   preempt reserved PM stock? Proposed: free stock first, latest-due PM first
+   (M09 before M01), less-critical tie-break, partial takes allowed, all-or-nothing,
+   explicit consent, only BREAKDOWN WOs. Is that the policy you want?
+3. **Lifecycle reading (Q-03; item 16 below).** The brief writes
+   `OPEN -> IN_PROGRESS <-> WAITING_FOR_PARTS -> RESOLVED -> CLOSED`. Can a
+   waiting WO be resolved directly, or must it return to `IN_PROGRESS` first?
+   Proposed: `WAITING_FOR_PARTS <-> IN_PROGRESS` only; issuing a spare to a
+   waiting WO auto-resumes it to `IN_PROGRESS`.
+4. **Metrics definitions (Q-04; items 26–32 below).** Confirm MTTR =
+   `resolved_at - reported_at` over resolved/closed breakdowns only; wrench and
+   wait shown separately; MTBF = gaps between `reported_at` of breakdowns
+   **including open WO-401** (M05 = 87h15m); PM excluded; `null` if insufficient
+   data; plant MTTR pooled; no plant MTBF.
+5. **PR scope and initial state (Q-05; items 19–25 below).** The brief explicitly
+   requires only the automatic, non-duplicated PR alert. Should we keep the
+   added approve/reject + receive-into-stock workflow? Should items already at or
+   below reorder at first boot (`SP-BRG-6205`, `SP-BELT-HTD`, `SP-COOL-20L`)
+   get one initial PR each? What resets the dedupe latch (receipt at/above
+   reorder, rejection)?
+6. **Role permission matrix (Q-06; item 35 below).** The brief gives role names
+   and PINs but no permissions. Confirm who can create WOs, change status, issue
+   spares, approve/reject PRs, receive stock and view data.
+7. **Seed interpretation and clock (Q-07; items 1–7 below).** Confirm WO-401
+   needs 1 × `SP-BRG-6205`, M07 PM due 08:00 IST, historical closed WOs closed
+   at `resolved_at`, and the scenario clock starting 2026-11-10 02:45 IST and
+   advancing from a persisted anchor.
+8. **Notification channel (Q-08; items 18, 24 below).** Proposed: persisted
+   in-app notifications only, polled by the UI; preemption notifies Priya + Mohan
+   in the same DB transaction; PR creation notifies storekeeper + approver. No
+   email/SMS/push/WebSocket.
+9. **PR workflow permissions (Q-09; item 25 below).** If the added workflow is
+   kept: only `approver` approves/rejects, only `storekeeper` receives full
+   quantity into stock, no partial receipts or price edits.
+10. **Git identity and private remote (Q-10).** The local repo was initialised
+    with placeholder identity `Candidate <candidate@example.local>` and has no
+    remote. Confirm the commit identity and the private remote to push to once
+    approved.
+11. **README and final reflection (Q-11).** May `README.md` be created during
+    the build phase (required root artifact)? Confirm the final typed reflection
+    will be written by the candidate personally and not by the AI.
 
 ## Time and seed data
 

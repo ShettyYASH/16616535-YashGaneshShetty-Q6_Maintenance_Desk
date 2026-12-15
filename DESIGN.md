@@ -1,5 +1,12 @@
 # DESIGN — The Maintenance Work-Order & Critical Spares Desk
 
+> **STATUS: PLANNING GATE — awaiting user approval (Prompt 002). No application
+> code will be added or changed until approval.** The repo already contains
+> work from an earlier turn; see the top of `DECISIONS.md` for the honest state.
+> This document is the **proposed** design. Items marked **(A-xx)** are
+> assumptions not stated in the brief and require confirmation (see
+> `REQUIREMENTS_CHECKLIST.md` §14–15 and `ASSUMPTIONS.md`).
+
 ## 1. Problem and scope
 
 Unit-2 coordinates preventive maintenance (PM), unplanned breakdowns, and a small
@@ -20,12 +27,22 @@ It is built from scratch; the brief is the only input.
 ### In scope for the 90-minute slice
 
 - PIN login and four roles: `technician`, `reliability_eng`, `storekeeper`, `approver`.
-- Assets, PM schedules with reserved spares, and spares stock.
+  The action-by-action permission matrix is **proposed (A-01)** — the brief gives
+  only the role names and PINs.
+- Assets, PM schedules with reserved spares, and spares stock (explicit sample data).
 - Work-order lifecycle: `OPEN -> IN_PROGRESS <-> WAITING_FOR_PARTS -> RESOLVED -> CLOSED`.
+  The reading of the arrow after `WAITING_FOR_PARTS` is an **open question (Q-03)**.
 - Atomic emergency spare issue with PM-reservation preemption and in-app notifications.
-- Automatic PR generation, approval/rejection, and stock receipt.
-- Per-asset and plant MTTR / MTBF with an auditable calculation breakdown.
-- A responsive, dependency-free single-page UI.
+  The preemption ordering, consent step and notification channel are **proposed (A-03, A-04)**.
+- Automatic PR generation. Approval/rejection and stock receipt are a **proposed
+  extension (A-02)** — the brief explicitly requires only the automatic PR alert.
+- Per-asset MTTR / MTBF with an auditable calculation breakdown. The exact formulas
+  are **proposed (A-08)**; plant-level MTTR is an extra, not a brief requirement.
+- A responsive, dependency-free single-page UI with five views. The brief requires
+  only browser access on `:8080`; the view list and interaction design are **proposed (A-12)**.
+
+The authoritative, ID-tagged list of every explicit requirement and every
+assumption is in `REQUIREMENTS_CHECKLIST.md`.
 
 ### Deliberately out of scope
 
@@ -109,6 +126,8 @@ sees zero and rolls back. `CHECK` constraints and synchronous serialized
 Endpoint: `POST /api/work-orders/:id/issue-spare`
 body `{ spare_id, qty, allow_preempt? }`. A read-only `GET /api/issue-preview`
 runs the same planner so the UI can show consequences before confirming.
+**The endpoint shape, consent flag and policy below are proposed (A-04, A-16);
+the brief only asks us to decide and justify how the emergency case is handled.**
 
 Inside one transaction:
 
@@ -142,7 +161,9 @@ Inside one transaction:
 ### 4.2 Purchase requisitions — once per low-stock episode
 
 Rule: whenever `available <= reorder_point`, at most one PR is generated for
-that low-stock episode.
+that low-stock episode. **The episode-latch mechanism, initial reconciliation at
+first boot and approval/receipt lifecycle below are proposed (A-02, A-10); the
+brief explicitly requires only an automatic, non-duplicated PR alert.**
 
 - `spares.low_stock_alerted` is the episode latch. On every stock issue, after
   the stock update: if `available <= reorder_point` and the latch is 0, create
@@ -185,7 +206,9 @@ From event history, for each WO as of `now`:
 ### 4.4 MTTR and MTBF (Priya's metrics)
 
 Only `type = 'BREAKDOWN'` work orders are inputs. Planned PM work orders are
-excluded from both metrics.
+excluded from both metrics. **The report-to-restore MTTR window and including
+open WO-401 as an MTBF failure event are proposed interpretations (A-08, Q-04),
+to be confirmed before coding continues.**
 
 **MTTR (per asset and plant):** mean of `resolved_at - reported_at` over
 breakdowns with status `RESOLVED` or `CLOSED` (i.e. actual restore time is
@@ -208,7 +231,11 @@ A plant-level MTBF is not averaged across dissimilar assets; it is shown per
 asset. The API returns included/excluded work orders and intervals so every
 number is inspectable.
 
-### 4.5 Authentication and permissions
+### 4.5 Proposed authentication and permissions (A-01, A-11)
+
+> The brief provides four users with PINs and role names, but **does not specify
+> a permission matrix, session mechanism or login UI**. Everything in this
+> subsection is a proposal awaiting approval (Q-06, Q-11).
 
 `POST /api/auth/login` accepts the 4-digit PIN only (the four sample PINs are
 unique). The server finds the matching user by verifying a salted `scrypt`
@@ -260,9 +287,35 @@ plant clock in IST.
 
 ## 7. Verification strategy
 
-Automated `node --test` tests cover seed invariants, PIN auth/role gates,
+> The brief prescribes no test framework or coverage target. This is the proposed
+> verification plan (`TEST-01`..`TEST-03` in `REQUIREMENTS_CHECKLIST.md`).
+
+Planned automated `node --test` tests cover seed invariants, PIN auth/role gates,
 lifecycle and duration math, MTTR/MTBF exclusions, latest-due-first preemption
 and partial takes, rollback on insufficient stock, single-PR behavior across
 the reorder threshold including parallel HTTP issues, PR approval/receipt
 latching, and last-unit contention between two WOs. Every test runs against a
 fresh in-memory database with an injected clock.
+
+**Status of verification (do not overstate):**
+- Prior turn, before this approval gate: 13 domain tests in `test/domain.test.js`
+  were run and passed against the current backend core.
+- `test/api.test.js` has not been executed; the HTML/CSS shell exists but
+  `public/app.js` is missing, so the browser UI is not yet functional.
+- No README exists yet. No end-to-end browser check has been done.
+
+## 8. Planning gate, open questions and traceability
+
+Before any new application code is written, the candidate must approve or amend
+the items in `REQUIREMENTS_CHECKLIST.md` §14–15 (assumptions A-01..A-19 and
+questions Q-01..Q-11) and `ASSUMPTIONS.md` "Unresolved questions requiring
+approval". In particular:
+
+- **Q-01:** whether to keep/audit, revise, or discard the existing frozen code.
+- **Q-03:** whether `WAITING_FOR_PARTS` may go directly to `RESOLVED`.
+- **Q-04:** the precise MTTR/MTBF formulas, especially open WO-401 in MTBF.
+- **Q-05:** whether PR approval/receipt and first-boot PR reconciliation stay in scope.
+- **Q-06:** the role permission matrix.
+
+After approval, the build will proceed in small Git commits as listed in the
+implementation roadmap delivered with this checklist.
