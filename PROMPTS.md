@@ -159,4 +159,16 @@ Do not spend time on optional features or redesign. Preserve the existing workin
 > conflicts with the brief's "private Git repo" requirement and will be reported
 > to the candidate. No push was performed.
 
+---
+
+## Prompt 005 — Public repository correction; inspect histories and propose reconciliation before push (2026-12-15)
+
+Verbatim message:
+
+```text
+Correction: The candidate instructions require the GitHub repository to be PUBLIC. Keep the repository public. Do not change its visibility.
+
+Now inspect the divergent local and remote Git histories. Preserve all existing remote commits and the remote README. Reconcile the histories safely without force-pushing, deleting files or overwriting remote content. Show me the proposed merge/reconciliation plan first. Do not push until I explicitly approve.
+```
+
 <!-- Append new entries as: ## Prompt NNN — short label (YYYY-MM-DD) ... -->
