@@ -1,0 +1,16 @@
+# Runtime data (persistent SQLite database created on first run)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies and logs (the project itself is zero-dependency)
+node_modules/
+npm-debug.log*
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
