@@ -1,47 +1,69 @@
-# DECISIONS — Honest Decision Log
+# DECISIONS ? Honest Decision Log
 
-> **STATUS: PLANNING GATE — awaiting candidate approval (Prompt 002).**
-> No application code will be added or modified until the approval questions in
-> `REQUIREMENTS_CHECKLIST.md` §15 (Q-01..Q-11) are answered. The repository
-> already contains work from an earlier turn (see summary below); this pass was
-> limited to re-reading the brief, inspecting the repo, and updating planning
-> documents. ADRs below are proposals unless confirmed.
+> **STATUS (after Prompt 004 corrections):** scope approved in Prompt 003;
+> corrections implemented and verified under the 90-minute constraint. New commits
+> use the GitHub author identity discovered from the remote initial commit
+> (`Yash Ganesh Shetty <yash22082004@gmail.com>`), verified read-only via
+> `git ls-remote origin`. Prior commits `3ed7edd` and `c0cb9e0` are unchanged.
+> **Nothing has been pushed.**
 
 ## Top summary
 
-### What works (as verified before this approval gate)
-- Planning documents exist and were committed before application code in root
-  commit `3ed7edd` (`DESIGN.md`, `ASSUMPTIONS.md`, `DECISIONS.md`, `PROMPTS.md`).
-- Backend core exists in the working tree: SQLite schema + seed, domain rules,
-  HTTP API, PIN auth, scenario clock (`src/`, `server.js`, `package.json`).
-- Last recorded test run in the earlier turn: **13/13 domain tests passed** in
-  `test/domain.test.js` (seed invariants, metrics exclusions, preemption and
-  rollback, lifecycle/durations, PR dedupe/receipt/rejection). This was not
-  re-run in the approval-gate pass.
-- Planning artifacts updated for Prompt 002: requirements checklist with IDs,
-  approval questions, Prompt 002 logged.
+### What works
+- **Browser SPA** (`public/app.js` + existing HTML/CSS) is implemented and was
+  actually opened and exercised in the in-app Chromium browser at
+  `http://localhost:8080`:
+  - Arun: logged in with demo PIN; opened WO-401; emergency issue preview showed
+    PM-M09 (latest due) would be preempted; confirmed; WO-401 resumed IN_PROGRESS;
+    stock reduced to [on_hand 2, reserved 2, available 0]; PM-M09 flagged AT_RISK;
+    consumption evidence showed the preemption and Option A limitation wording;
+    Overview, PM schedule, Spares and Reliability views rendered.
+  - Priya: logged in; notification panel showed the PM_AT_RISK alert; Overview
+    showed the at-risk PM banner; Reliability view displayed plant MTTR 3h 07m 30s,
+    component split and per-asset evidence.
+  - Plant Manager: logged in; Spares view showed Approve/Reject for OPEN PRs;
+    approving PR-1001 updated its status and notification text.
+  - Mohan: logged in; Spares view showed only eligible Receive action for PR-1001;
+    receiving it showed stock on_hand 6, reserved 2, free 4; PM-M09 remained
+    AT_RISK with no re-reservation (approved Option A confirmed in browser).
+- **Complete automated suite:** `node --test` ? **21 passed, 0 failed**
+  (13 domain tests, 6 API tests, helper file counted by the runner). Includes new
+  test for approved Option A: PR receipt leaves PM-M09 AT_RISK and the
+  notification does not promise re-reservation.
+- **Backend business rules preserved** except the approved wording correction in
+  the preemption notification (`src/domain.js` earlier promised re-reservation).
+- **Persistence and startup:** SQLite file survived close/reopen in a temp-DB
+  audit (WO state, stock, AT_RISK flag); `node server.js` serves health, HTML, CSS
+  and JS on `:8080`; database integrity/FK checks pass.
+- **Documentation:** `README.md` with exact setup/run/reset/walkthrough;
+  `DESIGN.md` condensed to the brief's 1?2 page target; approval decisions and
+  inferred values recorded in `ASSUMPTIONS.md`; audit report and checklist status
+  updated; `PROMPTS.md` contains Prompts 001?004 verbatim.
 
-### What partly works / unverified
-- **HTTP API tests (`test/api.test.js`) are written but never executed.** They
-  cover auth/RBAC, demo flow, parallel last-unit contention and parallel reorder
-  threshold crossing; one test expects `/app.js`, which does not exist yet.
-- **Browser UI is incomplete:** `public/index.html`, `styles.css`, `favicon.svg`
-  exist, but **`public/app.js` is missing**, so the UI cannot be opened and used.
-- **`README.md` is missing** (required root artifact; exact run steps not written).
-- Backend code is **uncommitted**; only the planning docs are committed.
-- No end-to-end browser or restart/persistence verification has been done.
-- All features beyond the brief's explicit text (role matrix, PR approval/receipt,
-  notifications channel, initial PRs, metric formulas, scenario clock, five-view
-  UI) are **unapproved assumptions**, not accepted scope.
+### What partly works / limitations
+- The 30-second work-order logging goal was not measured with a timer; the UI
+  supports a short modal flow only.
+- Browser verification covered login, role views and the main preemption/PR flows
+  as described above. It was **not** an exhaustive cross-browser, mobile-device,
+  report-breakdown-modal, notification-read or every-filter test suite.
+- Low-stock threshold behaviour, PR rejection, rollback and concurrency are
+  verified by automated tests, not by browser clicks.
+- Remote repository visibility is **public** at verification time, while the brief
+  asks for a private repo. Remote `main` also contains an unrelated initial commit
+  (`90f314b`, `README.md`) that diverges from this local history. No push has
+  been made; final push/integration needs candidate approval and must not force or
+  overwrite remote history.
+- `AT_RISK` PMs remain flagged after replenishment (approved Option A); there is
+  no re-reservation UI/API.
 
 ### What I did not do
-- Did not add or change application code in this approval-gate pass.
-- Deliberately out of scope in the proposed design (see `DESIGN.md` §1 and
-  `REQUIREMENTS_CHECKLIST.md` A-17): PM completion/execution, BOM enforcement,
-  email/SMS, partial PR receipts, editing/deleting history, Docker, TLS,
-  pagination, multi-plant tenancy.
-- Did not create the mandatory candidate-authored final reflection (it must be
-  written by the candidate, not generated by AI).
+- Did not implement re-reservation of `AT_RISK` PMs (explicitly excluded by Q-12).
+- Did not add optional features, PM execution/completion, hard BOM gates,
+  email/SMS/WebSocket notifications, partial PR receipts, price edits, history
+  editing, pagination, multi-plant tenancy, Docker Compose, or TLS.
+- Did not push to GitHub or alter the remote repository.
+- Did not write the final candidate reflection (must be authored personally by the
+  candidate, not generated by AI).
 
 ---
 
@@ -210,6 +232,36 @@
 
 ---
 
+## ADR-012 ? Option A: keep AT_RISK PMs flagged after replenishment
+
+- **Decision:** Do not add any re-reservation workflow. Keep the affected PM
+  `AT_RISK` even after a PR is received and free stock rises. Correct the
+  preemption notification and UI wording to state explicitly that replenishment
+  does not automatically re-reserve the PM; add a test locking this behaviour.
+- **Alternatives:** Add a storekeeper/reliability "re-reserve from free stock"
+  action that returns the PM to `SCHEDULED` when coverage is restored; or leave
+  the old "Re-reserve or raise a new PR" wording without implementing it.
+- **Why:** The brief only requires flagging `AT_RISK` immediately, not a recovery
+  path. The candidate approved Option A to protect the 90-minute time box and avoid
+  scope creep; leaving unsupported wording would mislead users.
+- **Revisit if:** the plant needs AT_RISK PMs to be resolvable inside the tool;
+  then add an explicit role-gated re-reservation transaction with tests.
+
+## ADR-013 ? Audit-first correction and verification order
+
+- **Decision:** Audit the frozen code against the ID checklist before modifying it;
+  then prioritize browser SPA, test expectation fixes, full test run, README,
+  browser role/workflow checks, docs, and finally commits under verified identity.
+- **Alternatives:** Rewrite backend/UI from scratch; start new optional features;
+  commit immediately using placeholder identity; push before approval.
+- **Why:** Preserves working backend rules and existing local history, respects
+  Q-10/Q-13, and matches the candidate's explicit priority order under the
+  90-minute limit.
+- **Revisit if:** final push integration with the remote's unrelated `README.md`
+  initial commit needs a merge/cherry-pick strategy; await explicit push approval.
+
+---
+
 ## Where the AI was wrong and how I caught it
 
 1. **Jumped into implementation before an explicit approval gate.** In the
@@ -245,3 +297,29 @@
 6. **Open risk not yet caught by execution:** `test/api.test.js` has never been
    run and cannot fully pass while `public/app.js` is absent. This is recorded
    as "unverified", not "working", until run after approval.
+
+7. **Two API test expectations were stale (caught by running tests in audit).**
+   `test/api.test.js` expected Mohan to have 3 unread notifications after
+   approving PR-1001, but approval correctly adds one `PR_APPROVED` alert (4
+   unread; after reading one 3 remain; `read-all` updates 3). The static test also
+   aborted at missing `app.js`, hiding later assertions. Response: fixed the test
+   expectations to 4/3/3 and verified the skipped auth/logout assertions with a
+   temporary audit script; then added `public/app.js`.
+8. **Notification promised an action that did not exist.** The earlier preemption
+   notification told Priya/Mohan to "Re-reserve or raise a new PR", but no
+   re-reservation endpoint/UI existed and receiving PR-1001 left PM-M09 at
+   `AT_RISK` (stock [6,2,4], reserved_qty 0). Caught by audit probe; surfaced as
+   AUD-03/Q-12; candidate approved Option A. Response: wording corrected in
+   backend + UI, limitation documented, regression test added.
+9. **`DESIGN.md` exceeded the brief's 1?2 page limit** (266 lines / ~2,655 words
+   plus approval notes). Caught in audit (AUD-05); rewritten concisely for the
+   final state while keeping detail in ADR/checklist/audit artifacts.
+10. **Git identity/remote risk.** Local repo had placeholder commits and no remote;
+    the provided GitHub URL resolved to a **public** repo with an unrelated
+    `README.md` initial commit by `yash ganesh shetty <yash22082004@gmail.com>`.
+    Response: used that verified identity for new commits, left old commits
+    untouched, added remote for read-only verification, and did **not** push or
+    rewrite remote history. Public visibility and divergence remain for the
+    candidate to resolve before final push.
+
+<!-- End of decision log. -->

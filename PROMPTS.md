@@ -98,4 +98,65 @@ At the end, show:
 STOP and WAIT for my approval before proceeding.
 ```
 
+---
+
+## Prompt 003 — Phase 1 decisions and audit-before-implementation instruction (2026-12-15)
+
+Verbatim message:
+
+```text
+I have reviewed the Phase 1 report.
+
+My decisions:
+
+Q-01: Keep the existing frozen work. Audit the backend, frontend and tests against the complete requirements checklist before modifying anything.
+Q-02: Approve the proposed emergency preemption policy, taking the latest-due PM reservation first, with atomic updates and explicit consent.
+Q-03: Approve the proposed work-order transition flow.
+Q-04: Approve the proposed MTTR and MTBF formulas, but document the assumptions clearly.
+Q-05: Approve the proposed duplicate-safe Purchase Requisition workflow.
+Q-06: Approve the proposed role permission matrix.
+Q-07: Approve the proposed sample data assumptions. Clearly document inferred values.
+Q-08: Approve persisted in-app notifications.
+Q-09: Approve the proposed PR approval and receipt permissions.
+Q-10: Do not invent Git identity or remote details. Wait until I provide my actual GitHub details and verify the remote connection.
+Q-11: You may create README.md during the build phase. I will personally write the final reflection in my own words.
+
+IMPORTANT:
+Do not start implementation until the existing code audit is complete. Show me any requirement gaps, test failures and necessary corrections first. Preserve the original PDF and maintain PROMPTS.md chronologically with every raw prompt. Follow the 90-minute assessment constraint and commit in small meaningful increments.
+```
+
+---
+
+## Prompt 004 — Audit decisions and approval to implement corrections (2026-12-15)
+
+Verbatim message:
+
+```text
+Q-12: I approve Option A. Keep AT_RISK PMs flagged after stock replenishment. Do not implement the re-reservation feature. Correct the notification/UI wording and document this limitation.
+Q-13:
+- GitHub repository: https://github.com/ShettyYASH/16616535-YashGaneshShetty-Q6_Maintenance_Desk
+- Use HTTPS with Git Credential Manager for authentication.
+- Leave the existing commits 3ed7edd and c0cb9e0 unchanged. Do not rewrite history.
+- Do not use the placeholder Git identity for any new commits. Ask me for my actual Git email if it is not available. Do not invent one.
+- Verify the remote and repository visibility. Do not force-push or overwrite remote history.
+Q-14: APPROVED. Begin corrections and implementation immediately.
+
+TIME CONSTRAINT: Approximately 30 minutes remain. Prioritize in this order:
+1. Implement public/app.js so the application works in the browser.
+2. Fix the two incorrect API test expectations (4, 3, 3).
+3. Run the complete test suite and fix genuine failures.
+4. Add the README with exact setup and run instructions.
+5. Verify all four roles and core workflows as far as time permits.
+6. Update DESIGN.md, DECISIONS.md and REQUIREMENTS_CHECKLIST.md.
+7. Commit meaningful increments only after verifying Git identity.
+
+Do not spend time on optional features or redesign. Preserve the existing working backend and its business rules. Do not claim browser verification unless it was actually performed. Do not push until I explicitly approve the final push. Continue working without another approval gate unless a genuinely blocking decision is required.
+```
+
+> Git remote verification note (read-only, during Prompt 004): the GitHub API
+> reports the repository as **public** (`private=false`, `visibility=public`),
+> default branch `main`, with remote commit `90f314b...` already present. This
+> conflicts with the brief's "private Git repo" requirement and will be reported
+> to the candidate. No push was performed.
+
 <!-- Append new entries as: ## Prompt NNN — short label (YYYY-MM-DD) ... -->

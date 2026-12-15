@@ -1,16 +1,42 @@
-# REQUIREMENTS CHECKLIST — Q6 Maintenance Desk
+# REQUIREMENTS CHECKLIST ? Q6 Maintenance Desk
 
-Source: `Q6 Maintenance Desk Candidate Brief.pdf` (`C:\Users\Hp\Downloads\Q6 Maintenance Desk Candidate Brief.pdf`), 3 pages, re-read in full for this planning pass.
-Status: **PLANNING GATE — awaiting approval (Prompt 002).** Every item below is `OPEN`; nothing is claimed complete while the approval gate is active.
+Source: `Q6 Maintenance Desk Candidate Brief.pdf` (`C:\Users\Hp\Downloads\Q6 Maintenance Desk Candidate Brief.pdf`), 3 pages.
+Status: **SCOPE APPROVED (Prompts 003/004); implementation audit corrections complete.**
+All items below were reviewed against the implementation. Requirement IDs remain
+stable for traceability; PENDING items are limited to candidate-owned actions.
+
+## Completion snapshot (after Prompt 004 corrections)
+
+| Area | IDs | Status | Evidence / remaining notes |
+|---|---|---|---|
+| Session workflow & docs | SW-01..SW-16 | **Done / candidate actions pending** | Docs committed before code; small commits after verified identity; README written; prompts 001?004 logged. SW-14/15 final candidate-authored reflection still pending (must not be AI-generated). |
+| Users, PINs, auth | AC-01..AC-05 | **Done** | Four demo PINs/roles seeded and browser/tests verified; RBAC per approved A-01. |
+| Sample data/entities | DM-01..DM-14 | **Done** | Seed data and inferred values (WO-401 bearing, M07 08:00, clock) documented in ASSUMPTIONS. |
+| Work-order lifecycle | WO-01..WO-07 | **Done** | Approved Q-03 transitions enforced; timestamped events; browser + 13 domain tests. WO-07 30-second goal not timed. |
+| Emergency preemption | EM-01..EM-07 | **Done** | Latest-due PM first (M09 before M01), partial takes, atomic notifications; Option A limitation wording fixed (Q-12). |
+| Stock invariants | INV-01..INV-07 | **Done** | Generated available + CHECKs; 21 tests pass incl. parallel last-unit contention; temp-DB persistence audit passed. |
+| Purchase requisitions | PR-01..PR-05 | **Done** | Q-05/Q-09 workflow; initial PRs; latch + partial unique index; parallel threshold race test passes; browser approve/receive verified. |
+| MTTR / MTBF | MET-01..MET-10 | **Done** | Q-04 formulas; PM excluded; open WO-401 in MTBF only; per-asset evidence + definitions in UI; metric tests pass. |
+| Runtime/persistence | RUN-01..RUN-07 | **Done** | `node server.js` on LAN :8080; in-app browser verified at localhost:8080; SQLite persists across close/reopen (temp audit). Push not yet done. |
+| UI/UX | UI-01..UI-03 | **Done (time-boxed verification)** | All five views and four roles exercised in Chromium for core flows. Not exhaustive mobile/cross-browser testing; 30s goal unmeasured. |
+| API/backend/testing | API-01..API-02, TEST-01..TEST-03 | **Done** | `node --test` ? 21 passed, 0 failed; API includes parallel PR/stock races, RBAC and preemption flow. |
+| Evaluation/submission | EVAL-01..EVAL-07 | **Partly pending candidate** | Must run, docs, tests, commits done. Final push requires candidate approval; remote is currently **public** and diverges by an unrelated initial README commit (do not force-push). Final reflection is candidate-owned. |
+| Current gate rules | GATE-01..GATE-07 | **Done** | Only OpenCode used; brief untouched; PROMPTS chronological; no implementation before audit; no push. |
+
+## Decisions recorded (Q-01..Q-14)
+
+- **Q-01 keep & audit; Q-02..Q-09 approved; Q-10/Q-13 Git details:** old commits untouched, no placeholder identity for new commits, remote verified read-only, no push, no force-push.
+- **Q-12 approved Option A:** AT_RISK PMs remain flagged after stock replenishment; notification/UI wording corrected; no re-reservation feature; regression test added.
+- **Q-14 approved** corrections and implementation in priority order; backend business rules preserved; README created.
 
 ## How to read this checklist
 
 - **E** = explicit requirement stated in the brief.
-- **Q** = open design question the brief asks us to decide and justify (not yet answered as fact).
-- **A** = assumption/proposed extension **not stated in the brief**; needs approval. Full list in §14 and `ASSUMPTIONS.md`.
-- **GATE** = working rule from the newest user instruction (Prompt 002), not from the PDF.
-- The brief deliberately does **not** give a feature checklist, API contract, endpoint list, data schema, UI design or test plan. Those are proposed in `DESIGN.md` and marked `A`.
-- **Repository state note:** before Prompt 002, earlier turns had already written planning docs, backend code, tests and a partial frontend (`public/app.js` and `README.md` are absent). That work is frozen, uncommitted and not yet accepted; see `DECISIONS.md` top summary and Q-01 in §15.
+- **Q** = open design question in the brief; all Q-01..Q-14 now answered and recorded in `ASSUMPTIONS.md` / `DECISIONS.md`.
+- **A** = assumption/proposed extension **not stated in the brief**; approved by candidate (see ?14).
+- **GATE** = working rule from user prompts, not from the PDF.
+- The brief deliberately does not give a feature checklist, API contract, schema, UI design or test plan; those are proposed in `DESIGN.md` and marked `A`.
+- Historical sections ?14??17 preserve the Phase 1 analysis; ?16 "current condition" reflects the earlier audit snapshot (superseded by the snapshot above).
 
 ---
 
