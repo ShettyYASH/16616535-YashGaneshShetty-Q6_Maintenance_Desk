@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Unit-2 Maintenance Desk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Login view                                                          -->
+  <!-- ------------------------------------------------------------------ -->
+  <div id="login-view" class="login-view">
+    <div class="login-shell">
+      <section class="login-hero" aria-label="About this desk">
+        <div class="hero-mark">U2</div>
+        <p class="eyebrow light">Unit-2 · Maintenance Desk</p>
+        <h1>Keep the bottleneck running.<br />Without losing the crib.</h1>
+        <p class="hero-copy">
+          One shop-floor desk for 2 AM breakdowns, protected PM reservations and
+          spares truth — so every bearing is accounted for and every PM risk is visible.
+        </p>
+        <ul class="hero-points">
+          <li><span>01</span><div><strong>Emergency parts, transparently</strong><small>Preempt the latest-due PM first; flag it AT_RISK and notify Priya + Mohan atomically.</small></div></li>
+          <li><span>02</span><div><strong>Stock that cannot lie</strong><small>on_hand ≥ 0 · reserved ≥ 0 · available = on_hand − reserved, enforced by the database.</small></div></li>
+          <li><span>03</span><div><strong>Reliability without noise</strong><small>MTTR and MTBF from unplanned breakdowns only, split into wrench time vs waiting for parts.</small></div></li>
+        </ul>
+        <p class="hero-foot">LAN server · :8080 · persistent SQLite · zero runtime dependencies</p>
+      </section>
+
+      <section class="login-card" aria-label="Sign in">
+        <div class="login-card-head">
+          <p class="eyebrow">Shop-floor access</p>
+          <h2>Sign in with your PIN</h2>
+          <p>Enter your 4-digit PIN, or use a demo account below.</p>
+        </div>
+
+        <form id="login-form" autocomplete="off" novalidate>
+          <label for="pin-input" class="sr-only">4-digit PIN</label>
+          <input id="pin-input" class="pin-input" name="pin" type="password" inputmode="numeric"
+                 maxlength="4" placeholder="••••" aria-label="4-digit PIN" autocomplete="off" />
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block">Sign in</button>
+          <p id="login-error" class="login-error hidden" role="alert"></p>
+        </form>
+
+        <div class="demo-divider"><span>Demo accounts · click to sign in</span></div>
+        <div class="demo-grid">
+          <button class="demo-account" type="button" data-demo-pin="1111">
+            <span class="demo-avatar avatar-blue">A</span>
+            <span class="demo-text"><strong>Arun</strong><small>Technician · PIN 1111</small></span>
+          </button>
+          <button class="demo-account" type="button" data-demo-pin="2222">
+            <span class="demo-avatar avatar-teal">P</span>
+            <span class="demo-text"><strong>Priya</strong><small>Reliability Engineer · PIN 2222</small></span>
+          </button>
+          <button class="demo-account" type="button" data-demo-pin="3333">
+            <span class="demo-avatar avatar-amber">M</span>
+            <span class="demo-text"><strong>Mohan</strong><small>Spare Storekeeper · PIN 3333</small></span>
+          </button>
+          <button class="demo-account" type="button" data-demo-pin="4444">
+            <span class="demo-avatar avatar-violet">PM</span>
+            <span class="demo-text"><strong>Plant Manager</strong><small>Approver · PIN 4444</small></span>
+          </button>
+        </div>
+        <p class="login-fine">
+          Demo PINs are from the candidate brief. Plant time starts at 10 Nov 2026, 02:45 IST
+          and advances with real time while the server runs.
+        </p>
+      </section>
+    </div>
+    <footer class="login-footer">Maintenance Work-Order &amp; Critical Spares Desk · Unit-2</footer>
+  </div>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Application shell                                                   -->
+  <!-- ------------------------------------------------------------------ -->
+  <div id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">U2</div>
+        <div class="brand-text">
+          <strong>Maintenance Desk</strong>
+          <span>Unit-2 · Shop floor &amp; spares</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div id="plant-clock" class="plant-clock" aria-label="Plant time (IST)"></div>
+        <button id="refresh-btn" class="icon-btn" type="button" title="Refresh data" aria-label="Refresh data">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <div class="notif-wrap">
+          <button id="notif-btn" class="icon-btn bell-btn" type="button" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+          <div id="notif-panel" class="notif-panel hidden" role="region" aria-label="Notifications"></div>
+        </div>
+        <div id="user-chip" class="user-chip"></div>
+        <button id="logout-btn" class="btn btn-ghost-dark btn-sm" type="button">Sign out</button>
+      </div>
+    </header>
+    <nav id="tabs" class="tabs" aria-label="Primary views"></nav>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
