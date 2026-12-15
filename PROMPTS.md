@@ -201,4 +201,87 @@ After merging:
 IMPORTANT: Do not push anything to GitHub yet. Stop after local verification and wait for my separate explicit approval to push.
 ```
 
+---
+
+## Prompt 007 — Explicit approval for final GitHub push (2026-12-15)
+
+Verbatim message:
+
+```text
+I explicitly approve the final GitHub push.
+
+Execute only:
+git push -u origin main
+
+Use a normal push. Never use force-push or overwrite remote history.
+
+After pushing:
+1. Verify the remote main points to commit 990e1da.
+2. Verify commit 90f314b is preserved in remote history.
+3. Verify the README is present.
+4. Verify the repository remains public.
+5. Show me the final GitHub repository URL and push result.
+
+If the push is rejected or any unexpected issue occurs, stop and report it. Do not attempt destructive recovery.
+```
+
+---
+
+## Prompt 008 — Retry push command (2026-12-15)
+
+Verbatim message:
+
+```text
+git push -u origin main
+```
+
+---
+
+## Prompt 009 — Run the project (2026-12-15)
+
+Verbatim message:
+
+```text
+run the project
+```
+
+---
+
+## Prompt 010 — Presentation explanation (2026-12-15)
+
+Verbatim message:
+
+```text
+explain in simple word how to present my project
+```
+
+---
+
+## Prompt 011 — Create final submission report (2026-12-15)
+
+Verbatim message:
+
+```text
+i want to create a new file in my repo
+
+as final_submission report
+
+write this inside it
+
+
+it was a very exciting and stressfull work 
+
+even though i did not have to code planning and execution in correct way was difficult beacuse of 90 min time constraint
+
+the problems that i faced was 
+1.i prompted in wrong way telling the opencode to code my entire project in one go
+here,i wasted my time .
+
+then i used chatgpt to just prompt me in a good way and i split my functionality into different parts
+
+i worked on project part by part this helped me
+
+Overall it was a great experience and i learnt many new things.
+```
+
 <!-- Append new entries as: ## Prompt NNN — short label (YYYY-MM-DD) ... -->
