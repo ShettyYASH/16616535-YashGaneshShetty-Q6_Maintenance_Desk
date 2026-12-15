@@ -154,10 +154,12 @@ Do not spend time on optional features or redesign. Preserve the existing workin
 ```
 
 > Git remote verification note (read-only, during Prompt 004): the GitHub API
-> reports the repository as **public** (`private=false`, `visibility=public`),
-> default branch `main`, with remote commit `90f314b...` already present. This
-> conflicts with the brief's "private Git repo" requirement and will be reported
-> to the candidate. No push was performed.
+> reported the repository as **public** (`private=false`, `visibility=public`),
+> default branch `main`, with remote commit `90f314b...` already present.
+> **Correction (Prompts 005/006):** the candidate clarified that the GitHub
+> repository is required to be **PUBLIC** and is correctly public; the earlier
+> note treating public visibility as a conflict with a private-repo requirement
+> is superseded. No visibility change was made, and no push was performed.
 
 ---
 
@@ -169,6 +171,34 @@ Verbatim message:
 Correction: The candidate instructions require the GitHub repository to be PUBLIC. Keep the repository public. Do not change its visibility.
 
 Now inspect the divergent local and remote Git histories. Preserve all existing remote commits and the remote README. Reconcile the histories safely without force-pushing, deleting files or overwriting remote content. Show me the proposed merge/reconciliation plan first. Do not push until I explicitly approve.
+```
+
+---
+
+## Prompt 006 — Approval of unrelated-histories merge and local docs corrections; no push yet (2026-12-15)
+
+Verbatim message:
+
+```text
+I approve the proposed unrelated-histories merge approach and local documentation corrections.
+
+Proceed with the local merge, preserving:
+- Remote commit 90f314b and its README heading.
+- All existing local commits without rewriting or amending them.
+- The complete local README content.
+- All existing project files.
+
+Follow your proposed steps exactly. If any unexpected conflict occurs, abort the merge and report it.
+
+Correct the documentation to state that the GitHub repository is required to be PUBLIC and is correctly public.
+
+After merging:
+- Verify both histories are preserved.
+- Verify there are no unintended deletions.
+- Run node --test and confirm all tests pass.
+- Show me the final git status, git log graph and diff summary.
+
+IMPORTANT: Do not push anything to GitHub yet. Stop after local verification and wait for my separate explicit approval to push.
 ```
 
 <!-- Append new entries as: ## Prompt NNN — short label (YYYY-MM-DD) ... -->

@@ -20,7 +20,7 @@ stable for traceability; PENDING items are limited to candidate-owned actions.
 | Runtime/persistence | RUN-01..RUN-07 | **Done** | `node server.js` on LAN :8080; in-app browser verified at localhost:8080; SQLite persists across close/reopen (temp audit). Push not yet done. |
 | UI/UX | UI-01..UI-03 | **Done (time-boxed verification)** | All five views and four roles exercised in Chromium for core flows. Not exhaustive mobile/cross-browser testing; 30s goal unmeasured. |
 | API/backend/testing | API-01..API-02, TEST-01..TEST-03 | **Done** | `node --test` ? 21 passed, 0 failed; API includes parallel PR/stock races, RBAC and preemption flow. |
-| Evaluation/submission | EVAL-01..EVAL-07 | **Partly pending candidate** | Must run, docs, tests, commits done. Final push requires candidate approval; remote is currently **public** and diverges by an unrelated initial README commit (do not force-push). Final reflection is candidate-owned. |
+| Evaluation/submission | EVAL-01..EVAL-07 | **Partly pending candidate** | Must run, docs, tests, commits done. The GitHub repository is required to be **PUBLIC** and is correctly public (candidate correction, Prompts 005/006). Divergent local/remote histories are reconciled by merge commit `6c736c8`, preserving `90f314b`, the remote README heading and all local commits/files. Normal push awaits separate explicit candidate approval (no force-push). Final reflection is candidate-owned. |
 | Current gate rules | GATE-01..GATE-07 | **Done** | Only OpenCode used; brief untouched; PROMPTS chronological; no implementation before audit; no push. |
 
 ## Decisions recorded (Q-01..Q-14)
@@ -46,7 +46,7 @@ stable for traceability; PENDING items are limited to candidate-owned actions.
 |---|---|---|---|---|
 | SW-01 | Read the conflicting stakeholder notes carefully before writing code; identify the conflicts. | E | §A "Think First" | Design doc names the three conflicts and the four open design questions. |
 | SW-02 | Write `DESIGN.md` (1–2 pages) and `ASSUMPTIONS.md` **before** application code. | E | §A | Dated design git commit exists before any code commit. |
-| SW-03 | Commit `DESIGN.md` and `ASSUMPTIONS.md` to the **private Git repo before committing any application code**. | E | §A | Root commit contains docs only; verify history before first code commit. |
+| SW-03 | Commit `DESIGN.md` and `ASSUMPTIONS.md` to the **public GitHub repo before committing any application code** (repository is required to be PUBLIC; candidate correction, Prompts 005/006). | E | §A + Prompt 005/006 | Root commit contains docs only; local docs precede code commits. |
 | SW-04 | Build the whole system from scratch: API, data model, and how to run it; brief is the only input. | E | §A "Build From Scratch" | No starter app reused; schema/API written in repo. |
 | SW-05 | Treat every invariant as something our implementation gets right from the start, not a pre-seeded bug to fix. | E | §A | Invariants enforced in code/DB from the initial schema; tests cover them. |
 | SW-06 | Complete the assessment within **90 minutes total**. | E | §A | Time-boxed plan; no scope creep. |
@@ -239,7 +239,7 @@ A-04/A-05/A-10/A-11/A-13 describe the fields added beyond the sample.
 | ID | Constraint / evaluation point | Type | Source |
 |---|---|---|---|
 | EVAL-01 | 90-minute overall limit. | E | §A |
-| EVAL-02 | Private Git repo; design docs committed before code; regular small commits. | E | §A |
+| EVAL-02 | Public GitHub repository (candidate correction, Prompts 005/006); design docs committed before code; regular small commits; no force-push/overwrite. | E | §A + Prompt 005/006 |
 | EVAL-03 | `PROMPTS.md` must be complete; a submission without it is treated as **incomplete**. | E | §A |
 | EVAL-04 | Final typed write-up is checked for AI authorship; must be candidate-written. | E | §A |
 | EVAL-05 | Evaluator may probe reasoning mid-assessment; candidate answers in own words. | E | §A |
@@ -303,7 +303,7 @@ None of these is stated in the brief. They are proposals, currently implemented 
 | Q-07 | **Seed data assumptions:** WO-401 needs 1×SP-BRG-6205; M07 PM due 08:00 IST; closed sample WOs closed at resolved time; scenario clock starts 02:45 IST on 2026-11-10 and advances. | A-06/A-07/A-09. | Needed to make the sample story executable and metrics non-zero. |
 | Q-08 | **Notifications:** in-app built-in notifications with polling only; preemption → Priya + Mohan; PR created → storekeeper + approver; approve/reject → storekeeper. | A-03. | Brief says "notify atomically" but not how or which channels. |
 | Q-09 | **PR receipt/approval:** if kept, confirm only `approver` approves/rejects and only `storekeeper` receives full quantity into stock; no partial receipts. | A-02/A-10. | Not in brief; adds workflows/roles beyond explicit requirements. |
-| Q-10 | **Repo/identity:** the new local git repo currently has a placeholder commit identity (`Candidate <candidate@example.local>`) and no remote. What name/email should commits use, and which **private** remote should I push to once approved? | Keep local only until you provide identity/remote. | Brief requires a private Git repo with regular commits; final push needs your remote. |
+| Q-10 | **Repo/identity (resolved with correction):** the local repo had placeholder commits and no remote. Which identity/remote should be used? The GitHub repository is required to be **PUBLIC** and is correctly public (Prompts 005/006); use HTTPS + Git Credential Manager; old placeholder commits left unchanged; new commits use verified identity; normal push only after separate explicit approval. | Resolved per Q-10/Q-13 + Prompts 005/006. | Public repository is correct; no visibility change. |
 | Q-11 | **Delivery boundaries:** may I create `README.md` during the build phase, and do you confirm the final reflection will be written by you (not by me)? | README written during build; candidate writes final reflection in own words. | README is a required artifact but was not in Prompt 002's documentation list; final write-up must be candidate-authored. |
 
 ---

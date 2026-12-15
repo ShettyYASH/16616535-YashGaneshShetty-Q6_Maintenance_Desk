@@ -48,11 +48,13 @@
   report-breakdown-modal, notification-read or every-filter test suite.
 - Low-stock threshold behaviour, PR rejection, rollback and concurrency are
   verified by automated tests, not by browser clicks.
-- Remote repository visibility is **public** at verification time, while the brief
-  asks for a private repo. Remote `main` also contains an unrelated initial commit
-  (`90f314b`, `README.md`) that diverges from this local history. No push has
-  been made; final push/integration needs candidate approval and must not force or
-  overwrite remote history.
+- **Public repository requirement (candidate correction, Prompts 005/006):** the
+  GitHub repository is required to be **PUBLIC** and is correctly public. No
+  visibility change was made. Remote `main` originally contained an unrelated
+  initial commit (`90f314b`, `README.md`); both histories were reconciled locally
+  by unrelated-histories merge commit `6c736c8`, preserving `90f314b` and its
+  README heading at the top of `README.md`. Nothing has been pushed; a normal
+  fast-forward push awaits the candidate's separate explicit approval.
 - `AT_RISK` PMs remain flagged after replenishment (approved Option A); there is
   no re-reservation UI/API.
 
@@ -311,7 +313,7 @@
    `AT_RISK` (stock [6,2,4], reserved_qty 0). Caught by audit probe; surfaced as
    AUD-03/Q-12; candidate approved Option A. Response: wording corrected in
    backend + UI, limitation documented, regression test added.
-9. **`DESIGN.md` exceeded the brief's 1?2 page limit** (266 lines / ~2,655 words
+9. **`DESIGN.md` exceeded the brief's 1–2 page limit** (266 lines / ~2,655 words
    plus approval notes). Caught in audit (AUD-05); rewritten concisely for the
    final state while keeping detail in ADR/checklist/audit artifacts.
 10. **Git identity/remote risk.** Local repo had placeholder commits and no remote;
@@ -319,7 +321,12 @@
     `README.md` initial commit by `yash ganesh shetty <yash22082004@gmail.com>`.
     Response: used that verified identity for new commits, left old commits
     untouched, added remote for read-only verification, and did **not** push or
-    rewrite remote history. Public visibility and divergence remain for the
-    candidate to resolve before final push.
+    rewrite remote history. **AI mistake caught by candidate:** the AI initially
+    treated the public visibility as conflicting with a private-repo requirement;
+    in Prompt 005 the candidate corrected that the GitHub repository is required
+    to be **PUBLIC**, so the repository is correctly public. The divergent remote
+    history was later reconciled by approved merge commit `6c736c8` (parents:
+    `e20f60d` local and `90f314b` remote), preserving both histories and the
+    remote README heading; push still awaits separate explicit approval.
 
 <!-- End of decision log. -->

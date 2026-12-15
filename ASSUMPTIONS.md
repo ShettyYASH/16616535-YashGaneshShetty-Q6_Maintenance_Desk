@@ -22,7 +22,7 @@
 | Q-10 | Git: use provided GitHub HTTPS URL + Git Credential Manager; leave existing commits `3ed7edd`/`c0cb9e0` unchanged; no placeholder identity for new commits; no push without explicit approval. |
 | Q-11 | Candidate approved README creation; candidate writes the final reflection personally (not AI-generated). |
 | Q-12 | **Option A approved:** AT_RISK PMs stay flagged after stock replenishment; no re-reservation feature. Notification/UI wording corrected to state this limitation explicitly. |
-| Q-13 | Remote verified read-only as **public** at audit time (conflicts with brief's "private repo" requirement; candidate informed). Remote `main` already has an unrelated initial commit adding `README.md`. No force-push/overwrite; no push yet. |
+| Q-13 | GitHub repository is required to be **PUBLIC** and is correctly public (candidate correction, Prompts 005/006); no visibility change. Remote was verified read-only; its unrelated initial commit `90f314b` (with the remote `README.md` heading) and all local commits are preserved via unrelated-histories merge commit `6c736c8`. No force-push/overwrite; **no push yet** — separate explicit approval required. |
 | Q-14 | Approved corrections and implementation; preserve backend rules; no optional redesign. |
 
 **Inferred sample values and metric assumptions (approved, documented):**
